@@ -63,12 +63,12 @@ export const addEditProjectManagementList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/projectManagement/create', {
+        response = await fetchApi('/projects/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/projectManagement/update/${entityId}`, {
+        response = await fetchApi(`/projects/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -111,7 +111,7 @@ export const fetchProjectManagementList = createAsyncThunk<
       dispatch(fetchProjectManagementListStart());
 
       const response = await fetchApi(
-        `/projectManagement/all?page=${page || 1}&limit=${pageSize || 10}&field=${
+        `/projects/get/all?page=${page || 1}&limit=${pageSize || 10}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -122,8 +122,8 @@ export const fetchProjectManagementList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchProjectManagementListSuccess({
-              data: response.projectManagementList,
-              totalCount: response.totalProjectManagement
+              data: response.projects,
+              totalCount: response.totalCount
             })
           );
         } else {
@@ -151,11 +151,11 @@ export const fetchSingleProjectManagementList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleProjectManagementListStart());
-      const response = await fetchApi(`/projectManagement/get/${entityId}`, {
+      const response = await fetchApi(`/projects/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleProjectManagementListSuccess(response.projectManagementData));
+        dispatch(fetchSingleProjectManagementListSuccess(response.project));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
