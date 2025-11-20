@@ -9,7 +9,7 @@ import {
   NotepadText,
   NotebookText,
   NotepadTextDashed,
-
+  BookUser,
   MessageCircleHeart,
   FolderKanban,
 } from 'lucide-react';
@@ -23,6 +23,7 @@ export const Icons = {
   messageCircle: MessageCircleHeart,
   notepadDash: NotepadTextDashed,
   folderKanban: FolderKanban,
+  bookUser: BookUser,
   user: User,
 
   gitHub: ({ ...props }: LucideProps) => (

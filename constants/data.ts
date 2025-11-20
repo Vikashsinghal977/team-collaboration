@@ -9,6 +9,20 @@ export const navItems: NavItem[] = [
     items: []
   },
   {
+    title: "User List's",
+    url: '/dashboard/users',
+    icon: 'user',
+    isActive: true,
+    items: []
+  },
+  {
+    title: "Team List's",
+    url: '/dashboard/teams',
+    icon: 'bookUser',
+    isActive: true,
+    items: []
+  },
+  {
     title: 'Project Management',
     url: '/dashboard/project_management',
     icon: 'folderKanban',

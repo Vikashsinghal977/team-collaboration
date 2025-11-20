@@ -1,10 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit';
 import projectManagementReducer from './slices/projectManagement/projectManagementSlice';
+import teamsReducer from './slices/teams/teamsSlice';
+import usersReducer from './slices/users/usersSlice';
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
-      projectManagement: projectManagementReducer
+      projectManagement: projectManagementReducer,
+      teams: teamsReducer,
+      users: usersReducer
     }
   });
 };

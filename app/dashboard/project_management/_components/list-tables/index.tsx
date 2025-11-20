@@ -27,8 +27,8 @@ export default function ProjectManagementListTable({
       maxSize: 700
     },
     {
-      accessorKey: 'descriptionType',
-      header: 'Description Type',
+      accessorKey: 'description',
+      header: 'Description',
       size: 300
     },
     {
@@ -42,19 +42,22 @@ export default function ProjectManagementListTable({
             const result = await dispatch(
               addEditProjectManagementList(row.original._id || null)
             ).unwrap();
-            toast.success('Status Updated Successfully!');
+            toast.success('Active Updated Successfully!');
           } catch (error: any) {
-            console.error('Error updating active status:', error);
-            toast.error('Failed to Update Status');
+            console.error('Error updating active:', error);
+            toast.error('Failed to Update Active');
           }
         };
 
+        return (
+          <Switch
+            checked={row.original.active}
+            onCheckedChange={handleToggle}
+            aria-label="Toggle Active Status"
+          />
+        )
 
-        <Switch
-          checked={row.original.active}
-          disabled={true}
-          aria-label="Toggle Active Status"
-        />
+
       }
     },
     {

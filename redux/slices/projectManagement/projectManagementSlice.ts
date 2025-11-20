@@ -48,29 +48,22 @@ export const addEditProjectManagementList = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      const formData = new FormData();
       const reqData: any = {
         name: data.name,
         description: data.description,
         active: data.active,
       };
 
-      Object.entries(reqData).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-          formData.append(key, value as string | Blob);
-        }
-      });
-
       let response;
       if (!entityId) {
         response = await fetchApi('/projects/create', {
           method: 'POST',
-          body: formData
+          body: reqData
         });
       } else {
         response = await fetchApi(`/projects/update/${entityId}`, {
           method: 'PUT',
-          body: formData
+          body: reqData
         });
       }
       if (response?.success) {
@@ -132,7 +125,7 @@ export const fetchProjectManagementList = createAsyncThunk<
         // Always return the response data
         return response;
       } else {
-        throw new Error('No status or invalid response');
+        throw new Error('No active or invalid response');
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
@@ -151,7 +144,7 @@ export const fetchSingleProjectManagementList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleProjectManagementListStart());
-      const response = await fetchApi(`/projects/get/${entityId}`, {
+      const response = await fetchApi(`/projects/get/single/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
